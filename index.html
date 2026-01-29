@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vel ❤️ Prasu - Our Love Story</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', cursive;
+      background: radial-gradient(circle at bottom, #1a0022, #000);
+      height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Starry background */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: -1;
+    }
+    .stars span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      text-shadow: 0 0 15px #ff3366;
+    }
+
+    h1 span {
+      color: #ff3366;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Typewriter quotes */
+    #typewriter {
+      font-size: 1.5em;
+      margin-top: 20px;
+      min-height: 50px;
+      font-style: italic;
+      text-shadow: 0 0 10px #ff6699;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin: 50px auto;
+      max-width: 600px;
+      text-align: left;
+    }
+    .timeline h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff6699;
+    }
+    .timeline ul {
+      list-style: none;
+      padding: 0;
+    }
+    .timeline li {
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(255, 51, 102, 0.2);
+      border-left: 4px solid #ff3366;
+      border-radius: 5px;
+    }
+
+    /* Button */
+    button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      background: #ff3366;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff6699;
+      transform: scale(1.1);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 2em;
+      color: #ffccdd;
+      text-shadow: 0 0 15px #ff3366;
+      display: none;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkleMove 6s infinite;
+    }
+    @keyframes sparkleMove {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Starry background -->
+  <div class="stars">
+    <span style="top:10%; left:20%;"></span>
+    <span style="top:30%; left:50%;"></span>
+    <span style="top:70%; left:80%;"></span>
+    <span style="top:60%; left:10%;"></span>
+    <span style="top:40%; left:90%;"></span>
+  </div>
+
+  <!-- Sparkles -->
+  <div class="sparkle" style="left:25%; animation-delay:0s;"></div>
+  <div class="sparkle" style="left:50%; animation-delay:2s;"></div>
+  <div class="sparkle" style="left:75%; animation-delay:4s;"></div>
+
+  <div class="container">
+    <h1>Vel <span>❤️</span> Prasu</h1>
+    <div id="typewriter"></div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <h2>Our Love Story</h2>
+      <ul>
+        <li><strong>2021:</strong> Vel in 12th, Prasu in 11th — the spark begins ✨</li>
+        <li><strong>2022:</strong> Growing closer, sharing dreams 💭</li>
+        <li><strong>2023:</strong> Stronger than ever, love deepens 💕</li>
+        <li><strong>2024:</strong> Writing new chapters together 📖</li>
+        <li><strong>2025:</strong> Still in love, more than before 🌹</li>
+        <li><strong>Forever:</strong> Our story continues… infinity ♾️</li>
+      </ul>
+    </div>
+
+    <button onclick="showMessage()">Touch Me 💕</button>
+    <div class="message" id="valentineMessage">Happy Valentine's Day.I love you more and more ammu! 💖</div>
+  </div>
+
+  <script>
+    // Typewriter effect
+    const quotes = [
+      "Since 2021, our hearts have spoken a language only we understand.",
+      "From 11th and 12th to forever, our chapters keep unfolding beautifully.",
+      "Together is my favorite place to be.",
+      "Vel ❤️ Prasu — a love story that keeps growing."
+    ];
+
+    let i = 0;
+    let j = 0;
+    let currentQuote = "";
+    let isDeleting = false;
+
+    function typeWriter() {
+      currentQuote = quotes[i];
+      if (!isDeleting && j < currentQuote.length) {
+        document.getElementById("typewriter").innerHTML = currentQuote.substring(0, j+1);
+        j++;
+        setTimeout(typeWriter, 100);
+      } else if (isDeleting && j > 0) {
+        document.getElementById("typewriter").innerHTML = currentQuote.substring(0, j-1);
+        j--;
+        setTimeout(typeWriter, 50);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) {
+          i = (i+1) % quotes.length;
+        }
+        setTimeout(typeWriter, 1000);
+      }
+    }
+    typeWriter();
+
+    // Button message
+    function showMessage() {
+      document.getElementById("valentineMessage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
